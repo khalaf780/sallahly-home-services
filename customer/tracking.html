@@ -1,0 +1,65 @@
+<!-- customer/tracking.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلحلي | تتبع الفني</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 500: '#3b82f6', 600: '#2563eb' }, dark: { bg: '#0f172a', card: '#1e293b', border: '#334155' } }, fontFamily: { cairo: ['Cairo', 'sans-serif'] } } } }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body { overflow: hidden; }
+        #map { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; }
+        .bottom-sheet { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 10; border-top-left-radius: 30px; border-top-right-radius: 30px; box-shadow: 0 -10px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark-bg relative h-screen">
+
+    <div class="absolute top-6 right-6 z-20 bg-white/90 dark:bg-dark-card/90 backdrop-blur px-4 py-2 rounded-full shadow-lg font-bold flex items-center gap-2 text-primary-600 dark:text-primary-400">
+        <span class="animate-pulse w-3 h-3 bg-primary-600 rounded-full block"></span>
+        تتبع الطلب
+    </div>
+
+    <!-- الخريطة (Full Screen) -->
+    <div id="map"></div>
+
+    <!-- Bottom Sheet -->
+    <div class="bottom-sheet bg-white dark:bg-dark-card p-6 slide-up-sheet">
+        <div class="w-12 h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full mx-auto mb-6"></div>
+        
+        <!-- شريط الحالة (Stepper) -->
+        <div class="flex justify-between items-center mb-6 relative px-2">
+            <div class="absolute w-full h-1 bg-gray-200 dark:bg-slate-700 top-1/2 transform -translate-y-1/2 left-0 -z-10 rounded-full"></div>
+            
+            <div class="text-center bg-white dark:bg-dark-card transition-all" id="step-accepted">
+                <div class="w-8 h-8 mx-auto bg-primary-600 text-white rounded-full flex items-center justify-center font-bold mb-1 shadow-md transition-all">1</div>
+                <span class="text-[10px] font-black text-primary-800 dark:text-primary-300">تم القبول</span>
+            </div>
+            <div class="text-center bg-white dark:bg-dark-card opacity-50 grayscale transition-all" id="step-onway">
+                <div class="w-8 h-8 mx-auto bg-gray-300 dark:bg-slate-600 rounded-full flex items-center justify-center font-bold mb-1 transition-all">2</div>
+                <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400">في الطريق</span>
+            </div>
+            <div class="text-center bg-white dark:bg-dark-card opacity-50 grayscale transition-all" id="step-arrived">
+                <div class="w-8 h-8 mx-auto bg-gray-300 dark:bg-slate-600 rounded-full flex items-center justify-center font-bold mb-1 transition-all">3</div>
+                <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400">وصلت</span>
+            </div>
+            <div class="text-center bg-white dark:bg-dark-card opacity-50 grayscale transition-all" id="step-working">
+                <div class="w-8 h-8 mx-auto bg-gray-300 dark:bg-slate-600 rounded-full flex items-center justify-center font-bold mb-1 transition-all">4</div>
+                <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400">العمل</span>
+            </div>
+        </div>
+
+        <div class="border-t dark:border-dark-border pt-4" id="tech-details">
+            <div class="text-center text-gray-500 dark:text-dark-muted py-4 font-bold skeleton w-full h-16 rounded-xl"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/tracking.js"></script>
+    <script type="module" src="../js/shared.js"></script>
+</body>
+</html>

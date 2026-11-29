@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلحلي PRO | المهام النشطة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 50: '#f0f7ff', 500: '#0e91e9', 600: '#0274ca' }, dark: { bg: '#020617', card: '#0f172a', border: '#1e293b' } } } } }
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; overflow: hidden; }
+        .job-card { transition: all 0.3s ease; border: 1px solid transparent; }
+        .dark .job-card { border-color: #1e293b; }
+        .job-card:hover { transform: scale(1.02); border-color: #0e91e9; }
+        #map-full { height: 100%; border-radius: 0; z-index: 0; }
+        .modal-blur { backdrop-filter: blur(12px); background: rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-dark-bg text-slate-800 dark:text-slate-200 flex h-screen transition-colors overflow-hidden">
+
+    <!-- Sidebar Right (Fixed) -->
+    <aside class="w-72 bg-white dark:bg-dark-card border-l dark:border-dark-border hidden lg:flex flex-col p-8 z-50">
+        <div class="flex items-center gap-3 mb-12">
+            <div class="inline-flex items-center justify-center w-11 h-11 bg-primary-600 text-white rounded-2xl shadow-lg shadow-primary-500/30 transform -rotate-3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black dark:text-white leading-none tracking-tighter">صُلحلي</h1>
+            </div>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="dashboard.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50">📊 الرئيسية</a>
+            <a href="active-job.html" class="flex items-center gap-4 p-4 rounded-2xl bg-primary-600 text-white font-bold shadow-lg shadow-primary-500/30">🛠️ المهام النشطة</a>
+            <a href="reviews.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50">⭐ التقييمات</a>
+            <a href="wallet.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50">💳 المحفظة</a>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="flex-1 flex h-full overflow-hidden">
+        <!-- Sidebar List Panel -->
+        <div class="w-full lg:w-[480px] flex flex-col bg-white dark:bg-dark-card border-l dark:border-dark-border h-full shrink-0">
+            <header class="p-8 border-b dark:border-dark-border flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-black">المهام الجارية 👷‍♂️</h2>
+                    <p class="text-[10px] text-gray-400 font-bold mt-1 uppercase tracking-widest">Active Operations Center</p>
+                </div>
+                <div class="w-10 h-10 bg-primary-50 dark:bg-primary-900/30 text-primary-600 rounded-xl flex items-center justify-center font-black">3</div>
+            </header>
+            
+            <div class="flex-1 overflow-y-auto p-6 space-y-4 custom-scroll" id="active-jobs-list">
+                <!-- Jobs Injected here -->
+            </div>
+        </div>
+
+        <!-- Full Map Area -->
+        <div class="flex-1 hidden lg:block relative">
+            <div id="map-full"></div>
+            <!-- Live Status HUD -->
+            <div class="absolute bottom-10 right-10 z-20 bg-white/90 dark:bg-dark-card/90 backdrop-blur-xl p-8 rounded-[3rem] shadow-2xl border dark:border-dark-border w-96 flex flex-col gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg">🚙</div>
+                    <div>
+                        <p class="text-xs font-black dark:text-white">أنت الآن في الطريق للعميل</p>
+                        <p class="text-[10px] text-emerald-500 font-bold animate-pulse uppercase">Live tracking active...</p>
+                    </div>
+                </div>
+                <div class="h-px bg-slate-100 dark:bg-slate-800"></div>
+                <div class="flex justify-between items-center text-center">
+                    <div class="flex-1 border-l dark:border-slate-800"><p class="text-[10px] font-black text-gray-400 uppercase">المسافة</p><p class="font-black text-lg">2.4 كم</p></div>
+                    <div class="flex-1"><p class="text-[10px] font-black text-gray-400 uppercase">الزمن المقدر</p><p class="font-black text-lg text-primary-600">12 دقيقة</p></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Job Action Modal (The Controls) -->
+    <div id="job-control-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 modal-blur transition-opacity duration-300">
+        <div class="bg-white dark:bg-dark-card w-full max-w-2xl rounded-[3.5rem] p-10 shadow-2xl border dark:border-dark-border relative">
+            <button id="close-job-modal" class="absolute top-10 left-10 text-2xl font-black opacity-30 hover:opacity-100">✕</button>
+            <div id="job-modal-content" class="space-y-8">
+                <!-- Content via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/active-job.js"></script>
+</body>
+</html>

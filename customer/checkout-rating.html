@@ -1,0 +1,61 @@
+<!-- customer/checkout-rating.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلحلي | الفاتورة والتقييم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 500: '#3b82f6', 600: '#2563eb' }, dark: { bg: '#0f172a', card: '#1e293b', border: '#334155' } }, fontFamily: { cairo: ['Cairo', 'sans-serif'] } } } }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; gap: 0.5rem; }
+        .rating input { display: none; }
+        .rating label { cursor: pointer; font-size: 3rem; color: #cbd5e1; transition: transform 0.2s, color 0.2s; }
+        .rating input:checked ~ label { color: #f59e0b; transform: scale(1.1); }
+        .rating label:hover, .rating label:hover ~ label { color: #f59e0b; transform: scale(1.1); }
+        .dark .rating label { color: #334155; }
+        .dark .rating input:checked ~ label, .dark .rating label:hover, .dark .rating label:hover ~ label { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-dark-bg flex items-center justify-center min-h-screen p-4 transition-colors">
+
+    <div class="bg-white dark:bg-dark-card p-8 rounded-3xl shadow-2xl w-full max-w-md text-center slide-up border border-gray-100 dark:border-dark-border">
+        
+        <div class="w-24 h-24 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl drop-shadow-sm">
+            ✓
+        </div>
+        <h1 class="text-2xl font-black text-gray-800 dark:text-white mb-2">تم إنجاز العمل بنجاح!</h1>
+        <p class="text-gray-500 dark:text-dark-muted mb-6 font-bold text-sm">برجاء دفع المبلغ المطلوب للفني نقداً.</p>
+
+        <!-- الفاتورة -->
+        <div class="bg-gray-50 dark:bg-slate-800 p-6 rounded-2xl border border-gray-200 dark:border-dark-border mb-8 shadow-inner">
+            <p class="text-xs font-bold text-gray-500 dark:text-dark-muted mb-2 uppercase tracking-wider">إجمالي التكلفة</p>
+            <div class="text-5xl font-black text-primary-600 dark:text-primary-400 mb-1" id="total-cost">--- <span class="text-lg font-bold text-gray-500">ج.م</span></div>
+        </div>
+
+        <!-- نموذج التقييم -->
+        <form id="rating-form">
+            <h3 class="font-black text-gray-800 dark:text-white mb-2">كيف تقيم تجربة الفني؟</h3>
+            <div class="rating mb-6">
+                <input type="radio" id="star5" name="rate" value="5" checked /><label for="star5">★</label>
+                <input type="radio" id="star4" name="rate" value="4" /><label for="star4">★</label>
+                <input type="radio" id="star3" name="rate" value="3" /><label for="star3">★</label>
+                <input type="radio" id="star2" name="rate" value="2" /><label for="star2">★</label>
+                <input type="radio" id="star1" name="rate" value="1" /><label for="star1">★</label>
+            </div>
+
+            <textarea id="review-text" rows="2" class="w-full px-4 py-3 border border-gray-200 dark:border-dark-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 mb-6 bg-gray-50 dark:bg-slate-800 dark:text-white resize-none" placeholder="أضف تعليقاً (اختياري)..."></textarea>
+
+            <button type="submit" id="submit-btn" class="w-full bg-primary-600 text-white font-black py-4 rounded-xl hover:bg-primary-700 active:scale-95 transition shadow-lg hover:shadow-primary-500/40">
+                تأكيد وإرسال التقييم
+            </button>
+        </form>
+    </div>
+
+    <script type="module" src="js/checkout-rating.js"></script>
+    <script type="module" src="../js/shared.js"></script>
+</body>
+</html>

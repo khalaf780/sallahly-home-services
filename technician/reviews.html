@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلحلي PRO | التقييمات</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 500: '#0e91e9', 600: '#0274ca' }, dark: { bg: '#020617', card: '#0f172a', border: '#1e293b' } } } } }
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
+
+    <style>body { font-family: 'Cairo'; overflow: hidden; }</style>
+
+</head>
+
+<body class="bg-slate-50 dark:bg-dark-bg text-slate-800 dark:text-slate-200 h-screen flex transition-colors">
+
+    <aside class="w-72 bg-white dark:bg-dark-card border-l dark:border-dark-border hidden lg:flex flex-col p-8 z-50">
+
+        <div class="flex items-center gap-3 mb-12">
+
+            <div class="inline-flex items-center justify-center w-11 h-11 bg-primary-600 text-white rounded-2xl shadow-lg shadow-primary-500/30 transform -rotate-3">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h1 class="text-2xl font-black dark:text-white leading-none tracking-tighter">صُلحلي</h1>
+
+            </div>
+
+        </div>
+
+        <nav class="space-y-3 flex-1">
+
+            <a href="dashboard.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50 transition-all">📊 الرئيسية</a>
+
+            <a href="active-job.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50 transition-all">🛠️ المهام النشطة</a>
+
+            <a href="reviews.html" class="flex items-center gap-4 p-4 rounded-2xl bg-primary-600 text-white font-bold shadow-xl shadow-primary-500/30">⭐ سجل التقييمات</a>
+
+            <a href="wallet.html" class="flex items-center gap-4 p-4 rounded-2xl text-gray-400 font-bold hover:bg-slate-50 transition-all">💳 المحفظة</a>
+
+        </nav>
+
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+
+        <header class="h-24 px-10 flex items-center justify-between border-b bg-white dark:bg-dark-card dark:border-dark-border shrink-0">
+
+            <div>
+
+                <h2 class="text-2xl font-black">جودة الخدمة والسمعة</h2>
+                <p class="text-xs text-emerald-500 font-black uppercase tracking-widest mt-1">تحديث فوري للنتائج</p>
+
+            </div>
+
+            <button id="theme-toggle" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xl border dark:border-slate-700">🌙</button>
+
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-10 space-y-10 custom-scroll bg-slate-50/20 dark:bg-transparent">
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <div class="bg-primary-600 p-12 rounded-[3.5rem] text-white flex flex-col items-center justify-center shadow-2xl relative overflow-hidden h-80">
+
+                    <div class="absolute inset-0 bg-white/5 animate-pulse"></div>
+
+                    <h3 class="text-8xl font-black relative z-10 tracking-tighter">4.9</h3>
+
+                    <div class="text-2xl mt-4 relative z-10 tracking-[0.4em]">⭐⭐⭐⭐⭐</div>
+
+                    <p class="text-[10px] font-black uppercase mt-8 opacity-60 tracking-[0.2em] relative z-10">Average rating score</p>
+
+                </div>
+
+                <div class="lg:col-span-2 bg-white dark:bg-dark-card p-10 rounded-[3.5rem] shadow-sm border dark:border-dark-border flex flex-col justify-center gap-6">
+
+                    <h4 class="font-black text-sm uppercase tracking-widest text-gray-400">توزيع النجوم 📊</h4>
+
+                    <div id="rating-bars-area" class="space-y-5"></div>
+
+                </div>
+
+            </div>
+
+            <div class="bg-white dark:bg-dark-card p-10 rounded-[4rem] border dark:border-dark-border shadow-sm">
+
+                <h4 class="font-black text-xl mb-10 flex items-center gap-3"><span class="w-3 h-8 bg-amber-500 rounded-full"></span> مخطط تطور التقييم السنوي</h4>
+
+                <div class="h-64"><canvas id="reviewsPerformanceChart"></canvas></div>
+
+            </div>
+
+            <div class="space-y-6">
+
+                <div class="flex justify-between items-center px-4">
+
+                    <h3 class="font-black text-3xl">آراء العملاء الموثقة 💬</h3>
+
+                    <div class="flex gap-2">
+
+                        <button class="bg-primary-600 text-white px-6 py-2 rounded-xl text-xs font-black shadow-lg">الأحدث</button>
+
+                        <button class="bg-white dark:bg-slate-800 px-6 py-2 rounded-xl text-xs font-black border dark:border-slate-700">الأعلى</button>
+
+                    </div>
+
+                </div>
+
+                <div id="reviews-feed-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-32"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/reviews.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!-- verify-identity.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صلحلي | توثيق الهوية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 500: '#3b82f6', 600: '#2563eb' }, dark: { bg: '#0f172a', card: '#1e293b', border: '#334155', text: '#f8fafc', muted: '#94a3b8' } }, fontFamily: { cairo: ['Cairo', 'sans-serif'] } } } }
+    </script>
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        function previewImage(event, previewId) {
+            const input = event.target;
+            const previewImage = document.getElementById(previewId);
+            const placeholder = document.getElementById(previewId + '-placeholder');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-dark-bg flex items-center justify-center min-h-screen p-4 transition-colors duration-300 relative">
+
+    <div class="absolute top-6 left-6 z-50">
+        <button id="theme-toggle" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-dark-card rounded-full shadow-md text-gray-600 dark:text-yellow-400 hover:scale-105 transition border border-gray-100 dark:border-dark-border">
+            <span id="theme-toggle-icon" class="text-xl">☀️</span>
+        </button>
+    </div>
+
+    <div class="bg-white/90 dark:bg-dark-card/90 backdrop-blur-lg p-8 sm:p-10 rounded-[2.5rem] shadow-2xl w-full max-w-lg border border-white/50 dark:border-slate-700/50 slide-up my-8">
+        
+        <div class="text-center mb-10">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 text-white rounded-3xl flex items-center justify-center mx-auto mb-5 text-4xl shadow-lg shadow-green-500/30 transform rotate-3">
+                🛡️
+            </div>
+            <h1 class="text-3xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">توثيق الحساب</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-relaxed">لضمان أمان عملائنا وبدء العمل، يرجى رفع المستندات الرسمية التالية بصورة واضحة.</p>
+        </div>
+
+        <form id="verify-form" class="space-y-6">
+            
+            <!-- صورة البطاقة - الوجه -->
+            <label class="block relative w-full h-44 border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-3xl overflow-hidden hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer group bg-gray-50 dark:bg-slate-800/50">
+                <input type="file" id="idFront" accept="image/*" required class="hidden" onchange="previewImage(event, 'preview-front')">
+                <div id="preview-front-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full shadow-sm flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">🪪</span>
+                    </div>
+                    <span class="text-gray-800 dark:text-gray-200 font-black mb-1">صورة البطاقة (الوجه)</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">اضغط للالتقاط أو الرفع</span>
+                </div>
+                <img id="preview-front" class="hidden absolute inset-0 w-full h-full object-cover">
+            </label>
+
+            <!-- صورة البطاقة - الظهر -->
+            <label class="block relative w-full h-44 border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-3xl overflow-hidden hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer group bg-gray-50 dark:bg-slate-800/50">
+                <input type="file" id="idBack" accept="image/*" required class="hidden" onchange="previewImage(event, 'preview-back')">
+                <div id="preview-back-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full shadow-sm flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">💳</span>
+                    </div>
+                    <span class="text-gray-800 dark:text-gray-200 font-black mb-1">صورة البطاقة (الظهر)</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">اضغط للالتقاط أو الرفع</span>
+                </div>
+                <img id="preview-back" class="hidden absolute inset-0 w-full h-full object-cover">
+            </label>
+
+            <!-- الفيش والتشبيه -->
+            <label class="block relative w-full h-44 border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-3xl overflow-hidden hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer group bg-gray-50 dark:bg-slate-800/50">
+                <input type="file" id="criminalRecord" accept="image/*" required class="hidden" onchange="previewImage(event, 'preview-criminal')">
+                <div id="preview-criminal-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-700 rounded-full shadow-sm flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl">📜</span>
+                    </div>
+                    <span class="text-gray-800 dark:text-gray-200 font-black mb-1">الفيش الجنائي</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">يجب أن يكون حديثاً وواضحاً</span>
+                </div>
+                <img id="preview-criminal" class="hidden absolute inset-0 w-full h-full object-cover">
+            </label>
+
+            <button type="submit" id="submit-docs-btn" class="w-full bg-green-600 text-white font-black text-lg py-4 rounded-2xl hover:bg-green-700 transition duration-300 shadow-xl shadow-green-500/30 active:scale-95 mt-6">
+                إرسال للمراجعة
+            </button>
+        </form>
+    </div>
+
+    <script type="module" src="js/verify-identity.js"></script>
+    <script type="module" src="js/shared.js"></script>
+    <script>
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-toggle-icon');
+        function updateIcon() { themeIcon.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; }
+        updateIcon();
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateIcon();
+        });
+    </script>
+</body>
+</html>
