@@ -1,0 +1,24 @@
+# Local Firebase config (never commit real keys)
+js/config.js
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+_site/
+
+# Archives and scratch files
+*.zip
+*.rar
+tempCodeRunnerFile.*
+Untitled-*
+project_code_summary.txt
