@@ -1,10 +1,10 @@
-# Sallahly (صلّحلي) — On-Demand Home Services Platform
+﻿# Sallahly (صلّحلي) — On-Demand Home Services Platform
 
 A web prototype for requesting home-maintenance technicians (plumbing, electrical, A/C, carpentry, painting, …) with separate **customer**, **technician** and **admin** portals. Arabic / RTL UI.
 
 **Status:** prototype / student project. The customer-side flow talks to Firebase (or to a built-in offline demo backend); the technician and admin portals currently run on **static mock data**.
 
-**Live demo:** DEMO_URL_PLACEHOLDER — runs in *demo mode* (no backend, data stays in your browser's `localStorage`).
+**Live demo:** https://khalaf780.github.io/sallahly-home-services/ — runs in *demo mode* (no backend, data stays in your browser's `localStorage`).
 
 ## Screenshots
 
@@ -120,3 +120,4 @@ The variable names are listed in [`.env.example`](.env.example) for reference on
 ## Author
 
 Mahmoud Ahmed Khalaf — [LinkedIn](https://www.linkedin.com/in/mahmoudakhalaf)
+
